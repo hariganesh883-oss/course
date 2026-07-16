@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Preview</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background-color: #f4f4f4;
+    }
+
+    h1 {
+        color: #333;
+    }
+
+    #image {
+        width: 600px;
+        height: 350px;
+        margin: 20px auto;
+        border: 2px solid #333;
+        background-color: #ddd;
+        background-image: url('');
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+        line-height: 350px;
+        font-size: 24px;
+        color: #000;
+    }
+
+    img {
+        width: 180px;
+        height: 120px;
+        margin: 10px;
+        border: 3px solid #333;
+        cursor: pointer;
+    }
+</style>
+
+<script>
+function upDate(previewPic) {
+    // Check that the event triggered
+    console.log("Mouse over event triggered");
+
+    // Print the alt text and source
+    console.log("Alt:", previewPic.alt);
+    console.log("Source:", previewPic.src);
+
+    // Change text
+    document.getElementById("image").innerHTML = previewPic.alt;
+
+    // Change background image
+    document.getElementById("image").style.backgroundImage =
+        "url('" + previewPic.src + "')";
+}
+
+function unDo() {
+    // Reset background image
+    document.getElementById("image").style.backgroundImage = "url('')";
+
+    // Reset text
+    document.getElementById("image").innerHTML =
+        "Hover over an image below to display here.";
+}
+</script>
+
+</head>
+
+<body>
+
+<h1>Image Preview Gallery</h1>
+
+<div id="image">
+    Hover over an image below to display here.
+</div>
+
+<img src="https://picsum.photos/id/1015/600/350"
+     alt="Beautiful Mountain"
+     onmouseover="upDate(this)"
+     onmouseout="unDo()">
+
+<img src="https://picsum.photos/id/1025/600/350"
+     alt="Cute Dog"
+     onmouseover="upDate(this)"
+     onmouseout="unDo()">
+
+<img src="https://picsum.photos/id/1035/600/350"
+     alt="Green Forest"
+     onmouseover="upDate(this)"
+     onmouseout="unDo()">
+
+<img src="https://picsum.photos/id/1043/600/350"
+     alt="Calm Beach"
+     onmouseover="upDate(this)"
+     onmouseout="unDo()">
+
+</body>
+</html>
